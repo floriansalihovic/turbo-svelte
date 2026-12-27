@@ -1,0 +1,20 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+
+overrides:
+  tar: ">=8.0.2"
+
+catalogs:
+  sveltejs:
+    "@sveltejs/adapter-auto": 10.0.0
+    "@sveltejs/adapter-vercel": 7.0.5
+    "@sveltejs/kit": 3.7.0
+    "@sveltejs/vite-plugin-svelte": 7.4.0
+    "eslint-plugin-svelte": 3.24.1
+    "prettier-plugin-svelte": 4.2.0
+    "svelte": 5.63.0
+    "svelte-check": 4.8.2

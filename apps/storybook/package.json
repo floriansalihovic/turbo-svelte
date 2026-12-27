@@ -1,0 +1,37 @@
+{
+  "name": "storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6006",
+    "build": "storybook build",
+    "build-storybook": "storybook build",
+    "check-types": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@repo/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@repo/typescript-config": "workspace:*",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/svelte-vite": "^11.1.0",
+    "@sveltejs/ts-content-mapper": "^0.2.0",
+    "@sveltejs/vite-plugin-svelte": "catalog:sveltejs",
+    "@types/node": "26.6.12",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest",
+    "storybook": "^11.1.0",
+    "svelte": "catalog:sveltejs",
+    "svelte-check": "catalog:sveltejs",
+    "typescript": "^7.1.2",
+    "vite": "8.4.6",
+    "vitest": "latest"
+  }
+}

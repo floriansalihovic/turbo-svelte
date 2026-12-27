@@ -1,0 +1,22 @@
+{
+  "name": "turbo-svelte",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test:unit": "turbo run test:unit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "prettier-plugin-svelte": "catalog:sveltejs",
+    "turbo": "2.11.17"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "26.x"
+  }
+}

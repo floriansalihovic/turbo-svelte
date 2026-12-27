@@ -1,0 +1,23 @@
+{
+  "name": "@repo/eslint-config",
+  "private": true,
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "default": "./index.js"
+    }
+  },
+  "devDependencies": {
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-config-turbo": "2.11.17",
+    "eslint-plugin-svelte": "catalog:sveltejs",
+    "globals": "17.15.1",
+    "typescript-eslint": "8.77.0"
+  }
+}
