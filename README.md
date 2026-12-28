@@ -215,14 +215,19 @@ and the [`@sveltejs/kit/vite` configuration reference](https://svelte.dev/docs/k
 <CounterView />
 ```
 
-To enable `.svx` routes, the docs app registers the extension and preprocessor in `vite.config.ts`:
+To enable `.svx` routes, the docs app registers the mdsvex Vite plugin before `sveltekit()` and the extension in
+`vite.config.ts`. mdsvex 1.x is a Vite plugin, not a Svelte preprocessor: passing `mdsvex()` in `preprocess` is silently
+ignored and the Markdown is rendered as plain text.
 
 ```ts
-sveltekit({
-  extensions: ['.svelte', '.svx'],
-  preprocess: [vitePreprocess(), mdsvex()],
-  adapter: adapter()
-});
+plugins: [
+  mdsvex({ extensions: ['.svx'] }),
+  sveltekit({
+    extensions: ['.svelte', '.svx'],
+    preprocess: vitePreprocess(),
+    adapter: adapter()
+  })
+];
 ```
 
 Because `svelte-check` only discovers `.svelte` files, `.svx` routes are not type-checked directly. `+page.svx.d.ts`
