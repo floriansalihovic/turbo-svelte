@@ -30,7 +30,7 @@
     "storybook": "^11.1.0",
     "svelte": "catalog:sveltejs",
     "svelte-check": "catalog:sveltejs",
-    "typescript": "^7.1.2",
+    "typescript": "catalog:typescript",
     "vite": "8.4.6",
     "vitest": "latest"
   }

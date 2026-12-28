@@ -7,6 +7,9 @@ allowBuilds:
 
 overrides:
   tar: ">=8.0.2"
+  # Storybook's docs addon pulls in React; both packages must have the exact same version.
+  react: 19.3.1
+  react-dom: 19.3.1
 
 catalogs:
   sveltejs:
@@ -18,3 +21,5 @@ catalogs:
     "prettier-plugin-svelte": 4.2.0
     "svelte": 5.63.0
     "svelte-check": 4.8.2
+  typescript:
+    "typescript": 7.1.2

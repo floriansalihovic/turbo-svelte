@@ -6,7 +6,7 @@ This Turborepo starter is maintained by Florian Salihovic-Weigel
 ## Requirements
 
 - [Node.js](https://nodejs.org/) `26.x`
-- [pnpm](https://pnpm.io/) `12.18.0`, enabled through [Corepack](https://nodejs.org/api/corepack.html)
+- [pnpm](https://pnpm.io/) `12.31.0`, enabled through [Corepack](https://nodejs.org/api/corepack.html)
 
 Corepack reads the `packageManager` field in the root `package.json` and runs the pinned pnpm version. Enable it once:
 
@@ -151,7 +151,8 @@ Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
 
 This Turborepo has tools already set up for you:
 
-- [TypeScript 6](https://www.typescriptlang.org/) for static type checking
+- [Svelte 5](https://svelte.dev/) and [SvelteKit 3](https://svelte.dev/docs/kit) for the components and apps
+- [TypeScript 7](https://www.typescriptlang.org/) (the native compiler) for static type checking
 - [svelte-check](https://www.npmjs.com/package/svelte-check) for Svelte component and template diagnostics
 - [ESLint 10](https://eslint.org/) for code linting
 - [Prettier](https://prettier.io) for code formatting
@@ -164,9 +165,9 @@ Shared tooling versions are kept aligned across the apps and `@repo/ui`, so the 
 Vitest, Playwright, ESLint, and TypeScript dependency tree. This also means a single browser download for the component
 tests.
 
-`@types/node` is pinned to the Node.js 24 line to match the runtime required by `engines.node` (`24.x`). Type
+`@types/node` is pinned to the Node.js 26 line to match the runtime required by `engines.node` (`26.x`). Type
 declarations should not be ahead of the runtime major, otherwise code can type-check against APIs that do not exist on
-Node.js 24. The exact patch version does not need to match the runtime; the major version does.
+Node.js 26. The exact patch version does not need to match the runtime; the major version does.
 
 `vitest` and `@vitest/browser-playwright` are kept on the same version because the browser matchers, including
 `toBeInTheDocument()`, are typed across both packages. Upgrading one without the other produces type errors in the
@@ -231,10 +232,13 @@ not enable mdsvex and remains a plain SvelteKit app.
 ## Storybook
 
 `apps/storybook` develops and documents the components exported by `@repo/ui`. It uses `@storybook/svelte-vite` with
-`@storybook/addon-svelte-csf`, which lets stories use Svelte syntax. Stories live in
-`apps/storybook/src/stories`; the example story covers the `CounterView` component from `@repo/ui`:
+the docs, Vitest, and accessibility addons, and stories are written in Svelte syntax. Stories live in
+`apps/storybook/stories`; the example story covers the `CounterView` component from `@repo/ui`:
 
-- `apps/storybook/src/stories/CounterView.stories.svelte`
+- `apps/storybook/stories/CounterView.stories.svelte`
+
+Storybook is configured in `apps/storybook/.storybook/main.mjs` and `preview.js`. `storybook.lock` in the same folder is
+written by the Storybook CLI; commit it and do not edit it.
 
 Storybook's Vite builder loads the app's `vite.config.ts`, so the Svelte plugin must be registered there:
 
@@ -243,7 +247,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [svelte()]
+  plugins: [svelte({ configFile: false })]
 });
 ```
 
@@ -259,17 +263,11 @@ pnpm --filter storybook build
 
 Turborepo caches `storybook-static/**`, and Git and Prettier ignore it.
 
-## TypeScript 7 note
+## TypeScript 7
 
-This example uses TypeScript 6. SvelteKit 3's `svelte-kit sync` relies on the TypeScript compiler API
-(`ts.sys` and `ts.readConfigFile`) to read and validate `tsconfig.json`. TypeScript 7 is the native compiler and its
-`typescript` entry point does not expose that JavaScript API, so sync fails with:
-
-```text
-Cannot read properties of undefined (reading 'readFile')
-```
-
-`svelte-check` 4.x also only declares support for TypeScript 5 and 6. Keep TypeScript 6 until SvelteKit and
-`svelte-check` support TypeScript 7. See the
-[TypeScript 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0)
-for the side-by-side compatibility strategy.
+This example uses TypeScript 7.1.2, the native compiler, in the apps and `@repo/ui`. `svelte-check` 4.8 declares
+support for `typescript@^7.1.0`, and `svelte-kit sync` runs successfully with it. An earlier TypeScript 7 release made
+`svelte-kit sync` fail with `Cannot read properties of undefined (reading 'readFile')`, so do not downgrade below 7.1.
+Keep the version in sync across the apps and `@repo/ui`. See the
+[TypeScript 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) for details on the
+native compiler.
