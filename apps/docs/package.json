@@ -23,6 +23,7 @@
     "@sveltejs/adapter-auto": "catalog:sveltejs",
     "@sveltejs/adapter-vercel": "catalog:sveltejs",
     "@sveltejs/kit": "catalog:sveltejs",
+    "@sveltejs/ts-content-mapper": "catalog:sveltejs",
     "@sveltejs/vite-plugin-svelte": "catalog:sveltejs",
     "@types/node": "26.6.12",
     "@vitest/browser-playwright": "5.1.2",

@@ -2,5 +2,6 @@
 	"extends": ["@repo/typescript-config/svelte.json", "$app/tsconfig"],
 	"compilerOptions": {
 		"strictNullChecks": true
-	}
+	},
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
 }
