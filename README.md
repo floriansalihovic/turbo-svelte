@@ -71,7 +71,7 @@ To run a command for one workspace package, use a filter:
 ```shell
 pnpm --filter web dev
 pnpm --filter docs build
-pnpm --filter storybook dev
+pnpm --filter @repo/storybook dev
 pnpm --filter @repo/ui test:unit
 ```
 
@@ -260,10 +260,10 @@ Run the Storybook app by itself with:
 
 ```shell
 # Start Storybook at http://localhost:6006
-pnpm --filter storybook dev
+pnpm --filter @repo/storybook dev
 
 # Write the static site to apps/storybook/storybook-static
-pnpm --filter storybook build
+pnpm --filter @repo/storybook build
 ```
 
 Turborepo caches `storybook-static/**`, and Git and Prettier ignore it.

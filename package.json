@@ -8,9 +8,16 @@
     "lint": "turbo run lint",
     "test:unit": "turbo run test:unit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset tag"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "lefthook": "^2.3.3",
     "prettier": "3.10.3",
     "prettier-plugin-svelte": "catalog:sveltejs",
     "turbo": "2.11.17"

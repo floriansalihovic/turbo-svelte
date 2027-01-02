@@ -13,8 +13,28 @@ permissions:
   contents: read
 
 jobs:
+  commitlint:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      # Pull requests: every commit in the PR. Pushes: the pushed range, falling back to the last commit.
+      - name: Lint commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            pnpm exec commitlint --from "$BASE_SHA" --to "$GITHUB_SHA"
+          else
+            pnpm exec commitlint --last
+          fi
+
   format:
-    name: Formatting
+    name: Formatting Check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
