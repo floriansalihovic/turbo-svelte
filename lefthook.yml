@@ -1,0 +1,17 @@
+# Installed automatically on `pnpm install` (lefthook postinstall).
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+# Mirrors the CI "build" and "test" jobs. Turborepo caching makes repeat pushes cheap.
+# Skip once with `LEFTHOOK=0 git push` or `git push --no-verify`; CI still enforces both.
+pre-push:
+  skip:
+    - merge
+    - rebase
+  jobs:
+    - name: build
+      run: turbo build
+    - name: test
+      run: turbo test:unit
